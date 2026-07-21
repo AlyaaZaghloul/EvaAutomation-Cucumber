@@ -11,8 +11,9 @@ public class LoginPage {
     {
         this.driver = driver;
     }
-    public void login(String user, String pass) {
+    public void login(String user, String pass) throws InterruptedException {
         driver.findElement(username).sendKeys(user);
+        Thread.sleep(1000);
         driver.findElement(password).sendKeys(pass);
         driver.findElement(loginButton).click();
     }
